@@ -10,7 +10,7 @@ Voice ID: `s8AtpE08HrPmTUNmxgfQ`
 uv run moteb
 ```
 
-Generates three MP3s with random seeds using the app's speech settings.
+Generates one MP3 with seed 42 by default.
 Moteb uses `eleven_v4_turbo`, stability `0.5`, and similarity `0.75`. Other voices keep their existing settings.
 To choose seeds:
 

@@ -1,8 +1,7 @@
-"""Generate Moteb narration with different seeds."""
+"""Generate Moteb narration."""
 
 import argparse
 import os
-import secrets
 import uuid
 
 from dotenv import load_dotenv
@@ -12,9 +11,8 @@ from app.arabic_tts import ROOT, speak
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seeds", type=int, nargs="+", help="Seeds between 0 and 4294967295 (default: three random seeds)")
-    args = parser.parse_args()
-    seeds = args.seeds if args.seeds is not None else [secrets.randbelow(2**32) for _ in range(3)]
+    parser.add_argument("--seeds", type=int, nargs="+", default=[42], help="Seeds between 0 and 4294967295 (default: 42)")
+    seeds = parser.parse_args().seeds
     if any(not 0 <= seed < 2**32 for seed in seeds):
         parser.error("Seeds must be between 0 and 4294967295.")
     load_dotenv(ROOT / ".env")

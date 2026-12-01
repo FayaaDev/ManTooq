@@ -28,7 +28,7 @@ class MotebTest(unittest.TestCase):
             self.assertEqual(len(outputs), 4)
             self.assertTrue(all(output.read_bytes() == b"audio" for output in outputs))
 
-    def test_default_generates_three_random_seeds(self):
+    def test_default_generates_one_mp3_with_seed_42(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             folder = root / "Moteb"
@@ -36,11 +36,11 @@ class MotebTest(unittest.TestCase):
             (folder / "takes_packed.md").write_text("sample narration")
             with patch.object(Moteb, "ROOT", root), patch.object(
                 Moteb, "speak", return_value=b"audio"
-            ) as speak, patch.object(Moteb, "load_dotenv"), patch.object(
-                Moteb.secrets, "randbelow", side_effect=[12, 34, 56]
-            ), patch("sys.argv", ["moteb"]):
+            ) as speak, patch.object(Moteb, "load_dotenv"), patch("sys.argv", ["moteb"]):
                 Moteb.main()
-            self.assertEqual([entry.args[3] for entry in speak.call_args_list], [12, 34, 56])
+            speak.assert_called_once()
+            self.assertEqual(speak.call_args.args[3], 42)
+            self.assertEqual(len(list(folder.glob("*.mp3"))), 1)
 
     def test_invalid_seed_fails_before_generation(self):
         for seed in ["-1", "4294967296"]:
