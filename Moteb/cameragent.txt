@@ -1,5 +1,0 @@
-Everybody’s building with AI, but what if you could use it with stuff you already have at home? I had a spare Tapo security camera and thought: what if I could ask it, “Is there a package on the mat?” and get an answer in Telegram? Here’s how I did it.
-
-Tapo camera → my home server records the feed → FFmpeg pulls one frame → Codex analyzes it → Telegram bot replies
-
-I type a question and get a text answer, or tap SnapShot and get a photo with a caption saying whether a person is visible. Watch live opens a player with rewind right inside Telegram.
